@@ -68,7 +68,11 @@ final class Invoker implements InvokerInterface
             $class = $method->inputType;
             \assert($this->assertInputType($method, $class));
 
-            /** @psalm-suppress UnsafeInstantiation */
+            /**
+             * Generated protobuf messages keep the optional-argument constructor of Message.
+             *
+             * @psalm-suppress UnsafeInstantiation
+             */
             $in = new $class();
 
             if ($body !== null) {

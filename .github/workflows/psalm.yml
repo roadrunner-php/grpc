@@ -6,9 +6,15 @@ on:
 
 name: static analysis
 
+permissions:
+  contents: read
+
 jobs:
   psalm:
     uses: spiral/gh-actions/.github/workflows/psalm.yml@master
     with:
       os: >-
         ['ubuntu-latest']
+      php: '["8.4"]'
+      bin-tool: psalm
+      command: composer psalm:ci

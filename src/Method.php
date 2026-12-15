@@ -75,7 +75,11 @@ final class Method
         /** @var \ReflectionNamedType $returnType */
         $returnType = $method->getReturnType();
 
-        /** @psalm-suppress ArgumentTypeCoercion */
+        /**
+         * assertMethodSignature() has checked that both types are Message subclasses.
+         *
+         * @psalm-suppress ArgumentTypeCoercion
+         */
         return new self($method->getName(), $inputType->getName(), $returnType->getName());
     }
 
@@ -125,7 +129,7 @@ final class Method
             // then it can only be a type that implements ContextInterface.
             if (!\in_array($type->getName(), ['mixed', 'object'], true)) {
                 $isContextImplementedType = !$type->isBuiltin()
-                    && (new \ReflectionClass($type->getName()))->implementsInterface(ContextInterface::class);
+                    && self::reflectClass($type)->implementsInterface(ContextInterface::class);
 
                 // Checking that the signature can accept the context.
                 //
@@ -172,8 +176,7 @@ final class Method
         }
 
         $isProtobufMessageType = !$type->isBuiltin()
-            && (new \ReflectionClass($type->getName()))
-                ->isSubclassOf(Message::class);
+            && self::reflectClass($type)->isSubclassOf(Message::class);
 
         if (!$isProtobufMessageType) {
             $message = \vsprintf(self::ERROR_PARAM_INPUT_TYPE, [
@@ -206,7 +209,7 @@ final class Method
         }
 
         $isProtobufMessageType = !$type->isBuiltin()
-            && (new \ReflectionClass($type->getName()))->isSubclassOf(Message::class);
+            && self::reflectClass($type)->isSubclassOf(Message::class);
 
         if (!$isProtobufMessageType) {
             $message = \sprintf(self::ERROR_RETURN_TYPE, $method->getName(), Message::class, $type->getName());
@@ -244,5 +247,19 @@ final class Method
 
         // The return type must be declared as a Google\Protobuf\Internal\Message class
         self::assertOutputReturnType($method);
+    }
+
+    /**
+     * @throws \ReflectionException
+     */
+    private static function reflectClass(\ReflectionNamedType $type): \ReflectionClass
+    {
+        /**
+         * `self`, `static` and `parent` are not class names: the reflection throws, and the caller
+         * rejects the method signature.
+         *
+         * @psalm-suppress ArgumentTypeCoercion
+         */
+        return new \ReflectionClass($type->getName());
     }
 }
