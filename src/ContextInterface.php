@@ -15,7 +15,7 @@ interface ContextInterface
      * Create context with new value.
      *
      * @param non-empty-string $key
-     * @return $this
+     * @return static
      */
     public function withValue(string $key, mixed $value): self;
 
