@@ -55,8 +55,7 @@
         "google/protobuf": "^3.7 || ^4.0 || ^5.0",
         "roadrunner/goridge": "^4.5",
         "roadrunner/roadrunner": "^3.0",
-        "roadrunner/worker": "^3.8",
-        "symfony/polyfill-php83": "^1.27"
+        "roadrunner/worker": "^3.8"
     },
     "require-dev": {
         "bamarni/composer-bin-plugin": "^1.8",
@@ -96,11 +95,6 @@
         "allow-plugins": {
             "bamarni/composer-bin-plugin": true,
             "llm/skills": true
-        },
-        "audit": {
-            "ignore": {
-                "GHSA-g9pc-8g42-g6vq": "False positive: the range < 2025.1.0 also matches RoadRunner 3.x, which is not affected"
-            }
         },
         "sort-packages": true
     },
