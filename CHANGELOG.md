@@ -1,5 +1,22 @@
 # Changelog
 
+## [3.8.2](https://github.com/roadrunner-php/grpc/compare/3.8.1...3.8.2) (2026-12-16)
+
+
+### Documentation
+
+* link the Codecov badge to the 3.x branch ([#61](https://github.com/roadrunner-php/grpc/issues/61)) ([a6ad3d1](https://github.com/roadrunner-php/grpc/commit/a6ad3d117d2821673e7594af290d6d5d1b603bfd))
+
+
+### Dependencies
+
+* require google/protobuf 4.33.6 and google/common-protos 4.6 ([#63](https://github.com/roadrunner-php/grpc/issues/63)) ([c3b7fc5](https://github.com/roadrunner-php/grpc/commit/c3b7fc57217c18c6586da9ed918f3131481a494b))
+
+
+### Code Refactoring
+
+* move Psalm to vendor-bin and upgrade to Psalm 7 ([#54](https://github.com/roadrunner-php/grpc/issues/54)) ([8ad53c2](https://github.com/roadrunner-php/grpc/commit/8ad53c248a28854c9f166f88f5ed5c5d8c4e70db))
+
 ## [3.8.1](https://github.com/roadrunner-php/grpc/compare/3.8.0...3.8.1) (2026-10-19)
 
 
